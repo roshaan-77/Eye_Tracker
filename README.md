@@ -1,82 +1,160 @@
-# Webcam Eye Tracker (Calibration + Live Tracking)
+# 👁️ Eye_Tracker
 
-This project tracks where you are looking on the screen using your webcam.
+<div align="center">
 
-## What you get
-- `calibrate.py`: collects gaze samples while you look at dots on screen in a fullscreen calibration UI
-- `track.py`: predicts gaze in real-time and controls the real cursor by default without taking over the screen
+### AI-powered real-time eye tracking and hands-free cursor control system using computer vision and webcam calibration.
 
-## Setup (Windows)
+![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)
+![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?style=for-the-badge&logo=opencv)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Tracking-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)
 
-Use Python 3.9 for best MediaPipe compatibility.
+<br>
 
-```powershell
-cd "C:\Users\pc\Desktop\Codex Workspace\webcam-eye-tracker"
-py -3.9 -m venv .venv
-.\.venv\Scripts\python -m pip install --upgrade pip
-.\.venv\Scripts\python -m pip install -r requirements.txt
+<img src="assets/demo.gif" width="850"/>
+
+</div>
+
+---
+
+## 📌 Overview
+
+Eye_Tracker is an AI-powered real-time gaze tracking and hands-free cursor control system developed to create a more accessible computer interaction experience using only a standard webcam.
+
+The project was built with the goal of helping upper-limb amputees interact with computers through eye movement without requiring expensive eye-tracking hardware. Using computer vision, facial landmark detection, and gaze mapping, the system predicts screen coordinates in real time and converts them into cursor movement.
+
+---
+
+## ✨ Features
+
+- 👁️ Real-time eye gaze tracking
+- 🖱️ Hands-free cursor movement
+- 🎯 Fullscreen calibration system
+- 📷 Webcam-only setup
+- ⚡ Lightweight real-time processing
+- 🧠 MediaPipe facial landmark detection
+- 📌 Adaptive gaze prediction
+- ♿ Accessibility-focused interaction
+- 🔄 Real-time gaze-to-screen mapping
+
+---
+
+## 🏗️ System Architecture
+
+```text
+Webcam Feed
+     ↓
+Face Detection
+     ↓
+Eye Landmark Extraction
+     ↓
+Feature Vector Generation
+     ↓
+Calibration Engine
+     ↓
+Gaze Prediction
+     ↓
+Cursor Controller
+```
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|------------|----------|
+| Python | Core Development |
+| OpenCV | Computer Vision Processing |
+| MediaPipe | Facial Landmark Detection |
+| NumPy | Numerical Computation |
+| PyAutoGUI | Cursor Automation |
+| Scikit-learn | Calibration Mapping |
+
+---
+
+## ⚙️ How It Works
+
+1. The calibration module displays points across the screen.
+2. Eye landmark coordinates are extracted using MediaPipe.
+3. A mapping model learns the relationship between gaze direction and screen coordinates.
+4. Live webcam frames are processed in real time.
+5. Predicted gaze coordinates are converted into cursor movement.
+
+---
+
+## 🚀 Installation
+
+```bash
+git clone https://github.com/roshaan-77/Eye_Tracker.git
+
+cd Eye_Tracker
+
+pip install -r requirements.txt
 ```
 
-## 1) Calibrate
+---
 
-```powershell
-.\.venv\Scripts\python calibrate.py
+## ▶️ Usage
+
+Run the calibration module:
+
+```bash
+python calibrate.py
 ```
 
-Controls:
-- `SPACE`: start calibration
-- `ESC`: cancel/exit
+Start real-time tracking:
 
-Calibration notes:
-- The separate webcam preview window stays hidden during calibration so it does not block the dots.
-- Each dot shows a live quality score, and the end screen shows per-dot accuracy plus the overall average.
-- The default calibration now reaches closer to the screen edges to improve corner and side coverage.
-
-This saves `calibration_model.pkl`.
-
-## 2) Track
-
-```powershell
-.\.venv\Scripts\python track.py
+```bash
+python track.py
 ```
 
-Controls:
-- `ESC`: quit
+---
 
-Tracking notes:
-- `track.py` now stays on your current screen by default and does not open the fullscreen white overlay.
-- `track.py` now controls the real Windows cursor by default when you run it.
-- The webcam window shows status feedback only; use `--no-control-mouse` if you want preview-only mode instead.
-- If you want the old fullscreen overlay back, run `track.py --show-overlay`.
+## 🧩 Technical Challenges
 
-Hybrid tuning:
-- `--head-assist 0.0` = pure eye model
-- `--head-assist 0.3` to `0.5` = eye + face/head assist (usually smoother)
-- `--head-assist 1.0` = pure head/face model
+- Cursor jitter stabilization
+- Calibration consistency
+- Varying lighting conditions
+- Edge-screen prediction instability
+- Real-time processing optimization
+- Head movement compensation
 
-Example:
-```powershell
-.\.venv\Scripts\python track.py --smooth 0.20 --head-assist 0.35 --sensitivity 0.96 --x-gain 1.06
+---
+
+## 🚀 Future Improvements
+
+- Blink-to-click interaction
+- Deep learning gaze estimation
+- Multi-monitor support
+- Enhanced smoothing algorithms
+- Mobile device integration
+- Head pose correction
+
+---
+
+## 📂 Project Structure
+
+```text
+Eye_Tracker/
+│
+├── assets/
+│   ├── demo.gif
+│   ├── calibration.png
+│   ├── tracking.png
+│   └── architecture.png
+│
+├── src/
+│
+├── requirements.txt
+├── calibrate.py
+├── track.py
+└── README.md
 ```
 
-Mouse control example:
-```powershell
-.\.venv\Scripts\python track.py --snap-clickables --smooth 0.20 --head-assist 0.35 --sensitivity 0.96 --x-gain 1.06 --y-gain 1.15
-```
+---
 
-Mouse control flags:
-- `--control-mouse` moves the real Windows cursor to the predicted gaze point and is enabled by default
-- `--no-control-mouse` keeps tracking in preview-only mode without moving the real cursor
-- `--mouth-open-click` uses mouth duration for clicks: short open = single click, long open = double click, and it now defaults to on when real cursor control is on
-- `--no-mouth-open-click` disables mouth-based clicking while keeping cursor control active
-- `--snap-clickables` latches onto nearby Windows buttons and fields while a mouth click is arming
-- `--snap-browse-items` also allows list/tree/data items to snap in dense apps like File Explorer
-- `--edge-zone-ratio` and `--edge-boost-px` help the cursor keep reaching true screen edges even when snapping shortens the range
-- `--show-overlay` restores the fullscreen gaze overlay if you want the old white-screen tracking view
-- `--sensitivity`, `--x-gain`, `--stability-window`, `--steady-radius-px`, and `--response-px` let you trade responsiveness for stability when the point jitters around a fixed gaze
-- Re-run `calibrate.py` after updating, because the tracker now uses a stronger calibration fit and improved edge correction
+<div align="center">
 
-## Tips for better accuracy
-- Sit at normal viewing distance and keep posture steady during calibration.
-- Use bright, even lighting.
-- Re-run calibration if your monitor setup or seating position changes.
+### ⭐ If you found this project interesting, consider giving it a star!
+
+</div>
